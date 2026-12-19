@@ -27,13 +27,13 @@ const defaultHighlights = [
   },
 ];
 
-export default function Highlights({ project }) {
+export default function Highlights({ project, projectName }) {
   const data = project || defaultHighlights;
 
   return (
     <section className="section_background py-12 px-4 md:px-12 lg:px-42">
       <h2 className="text-center text-3xl md:text-4xl mx-auto august value mb-12">
-        <span className=" ">Emami Aastha - </span>
+        {projectName && <span className=" ">{projectName} - </span>}
         <span className="">Key Highlights</span>
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 md:gap-8 gap-2 gap-y-8">

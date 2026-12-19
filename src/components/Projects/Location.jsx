@@ -43,7 +43,7 @@ export default function Location({ project }) {
               {project.location_section_title} <br /> Location Advantage
             </h2>
             <p className="text-white/80 mb-8 text-sm md:text-xs">
-              {project.location_section_subtitle} || Location Advantage
+              {project.location_section_subtitle || "Location Advantage"}
             </p>
             <div className="border-l border-yellow-500/80 ">
               {filters.map((filter, idx) => (

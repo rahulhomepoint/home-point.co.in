@@ -7,8 +7,9 @@ RUN npm ci
 
 COPY . .
 
-# Vite bakes VITE_* vars in at build time. Falls back to .env;
-# override with --build-arg VITE_API_URL=...
+# Vite bakes VITE_* vars in at build time. Without a build arg it falls back
+# to the committed .env; on Dokploy set VITE_API_URL under "Build-time
+# Arguments" to point at another API.
 ARG VITE_API_URL
 
 RUN npm run build

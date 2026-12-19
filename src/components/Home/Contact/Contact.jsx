@@ -4,38 +4,47 @@ import mailIcon from "../../../assets/Icons/contactform_Mail.svg";
 import phoneIcon from "../../../assets/Icons/contactform_Mobile_icon.svg";
 import locationIcon from "../../../assets/Icons/contactform_Location.svg";
 import { useQuery } from "@tanstack/react-query";
-import { Spinner } from "flowbite-react";
+import { fetchJson } from "../../../config";
+import Loader from "../../utils/Status/Loader";
+import ErrorFallback from "../../utils/Status/ErrorFallback";
 
 export default function Contact() {
-  const API_URL = import.meta.env.VITE_API_URL;
   const {
     data: dashboardData,
     isLoading: isDashboardLoading,
     isError: isDashboardError,
+    error: dashboardError,
+    refetch,
+    isFetching,
   } = useQuery({
     queryKey: ["dashboardMaster"],
-    queryFn: async () => {
-      const res = await fetch(`${API_URL}/dashboard/master`);
-      if (!res.ok) throw new Error("Network response was not ok");
-      return res.json();
-    },
+    queryFn: () => fetchJson("/dashboard/master", { emptyOn404: true }),
   });
 
-  console.log(dashboardData);
+  const shell =
+    "bg-main text-white md:mx-10 mx-1 my-10 md:py-20 py-10 px-4 rounded-3xl";
   if (isDashboardLoading) {
     return (
-      <div className="flex justify-center items-center py-20">
-        <Spinner size="xl" />
+      <div className={shell} id="contact">
+        <Loader tone="light" label="Loading contact details..." />
       </div>
     );
   }
   if (isDashboardError) {
     return (
-      <div className="text-center text-red-500 py-10">
-        Failed to load contact information.
+      <div className={shell} id="contact">
+        <ErrorFallback
+          tone="light"
+          title="Couldn't load contact information"
+          message={dashboardError?.message}
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
       </div>
     );
   }
+  const info = dashboardData?.data || {};
+  const phones = Array.isArray(info.phone) ? info.phone.filter(Boolean) : [];
   return (
     <div
       className="bg-main text-white md:mx-10 mx-1 my-10  md:py-20 py-10 px-4 rounded-3xl sm:px-8 md:px-16 lg:px-32 relative"
@@ -57,13 +66,12 @@ export default function Contact() {
             <div className="space-y-4 text-sm md:text-base">
               <div className="flex items-center gap-4">
                 <img src={mailIcon} alt="email" className="size-5" />
-                <span>{dashboardData?.data?.email}</span>
+                <span>{info.email || "Not available"}</span>
               </div>
               <div className="flex items-center gap-4">
                 <img src={phoneIcon} alt="phone" className="size-5" />
                 <span>
-                  {dashboardData?.data?.phone[0]},{" "}
-                  {dashboardData?.data?.phone[1]}
+                  {phones.length ? phones.join(", ") : "Not available"}
                 </span>
               </div>
               <div className="flex items-start gap-4">
@@ -74,13 +82,13 @@ export default function Contact() {
                 />
                 <div>
                   <p className="font-semibold">Registered Office</p>
-                  <p>{dashboardData?.data?.address.registeredOffice}</p>
+                  <p>{info.address?.registeredOffice || "Not available"}</p>
                 </div>
               </div>
               <div className="ml-10">
                 <p className="font-semibold">Marketing Office</p>
-                <p>{dashboardData?.data?.address.marketingOffice}</p>
-                <p className=" pt-4">{dashboardData?.data?.rera}</p>
+                <p>{info.address?.marketingOffice || "Not available"}</p>
+                {info.rera && <p className=" pt-4">{info.rera}</p>}
               </div>
             </div>
           </div>

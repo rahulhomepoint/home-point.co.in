@@ -1,8 +1,14 @@
 import React from "react";
 import "./marque.css"; // Import the new CSS file
 
+// Logos may be static imports ({ src, alt }), URLs, data URIs or raw base64 strings.
+const logoSrc = (logo) => {
+  if (logo && typeof logo === "object") return logo.src;
+  if (typeof logo !== "string") return "";
+  return /^(https?:|data:|\/)/.test(logo) ? logo : `data:image/png;base64,${logo}`;
+};
+
 export default function Marque(props) {
-  console.log(props);
 
   return (
     <div className="bg-white py-2 md:py-12">
@@ -19,8 +25,8 @@ export default function Marque(props) {
               ? [...props.logos, ...props.logos].map((logo, index) => (
                   <img
                     key={index}
-                    src={`data:image/png;base64,${logo}`}
-                    alt={logo.alt}
+                    src={logoSrc(logo)}
+                    alt={logo?.alt || "Partner logo"}
                     className="size-16 md:size-32 md:mx-8 mx-3 object-contain"
                   />
                 ))

@@ -27,6 +27,7 @@ import img5 from "../../../assets/Payments/kotak.webp";
 import img6 from "../../../assets/Payments/lic-hfl.webp";
 import img7 from "../../../assets/Payments/pnb-housing.webp";
 import img8 from "../../../assets/Payments/sbi.webp";
+import { API_URL } from "../../../config";
 
 const reviewsData = [
     {
@@ -69,7 +70,6 @@ const reviewsData = [
 ];
 
 // Get API_URL from Vite env, fallback to empty string for relative path
-const API_URL = import.meta.env.VITE_API_URL || "";
 
 const logos = {
     title: "Thousands of world's leading companies trust Space",

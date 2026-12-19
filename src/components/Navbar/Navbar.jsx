@@ -21,7 +21,7 @@ export default function Navbar() {
         stagger: 0.1,
       });
     },
-    { scope: NavMenu }
+    { scope: NavMenu },
   );
 
   useEffect(() => {
@@ -54,16 +54,20 @@ export default function Navbar() {
       //     link: "/zone2",
       //   },
       // ],
-      link:"/projects"
+      link: "/projects",
+    },
+    {
+      title: "Zones",
+      link: "/zones",
     },
     {
       title: "Abouts us ",
       link: "/about",
     },
-    // {
-    //   title: "Career",
-    //   link: "/career",
-    // },
+    {
+      title: "Career",
+      link: "/career",
+    },
     // {
     //   title: "Location",
     //   link: "/Location",
@@ -96,7 +100,7 @@ export default function Navbar() {
         }`}
       >
         <div className="navbar-start">
-          <a href="#" className="">
+          <a href="/" className="">
             <img src={Logo} alt="logo" srcset="32 32" className="md:h-10 h-9" />
           </a>
         </div>
@@ -137,7 +141,7 @@ export default function Navbar() {
                     {item.title}
                   </Link>
                 </li>
-              )
+              ),
             )}
           </ul>
         </div>
@@ -158,10 +162,10 @@ export default function Navbar() {
               />
             </svg>
           </a>
-          <a href="#" className="flex gap-1 items-center">
+          <a href="tel:8006252000" className="flex gap-1 items-center">
             <span className="text-nowrap text-sm text-main font-bold ">
               {" "}
-              +91 9507981942
+              +91 8006252000
             </span>
           </a>
 
@@ -228,7 +232,7 @@ export default function Navbar() {
                       {item.title}
                     </Link>
                   </li>
-                )
+                ),
               )}
             </ul>
           </div>

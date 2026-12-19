@@ -31,7 +31,17 @@ const amenities = [
   { name: "Cricket Turf", icon: CricketTurf },
 ];
 
-export default function Amenities() {
+import { MdCheckCircleOutline } from "react-icons/md";
+
+const iconFor = (name) =>
+  amenities.find((a) => a.name.toLowerCase() === String(name).toLowerCase())?.icon;
+
+export default function Amenities({ project }) {
+  // Show the project's amenities when provided; fall back to the default set.
+  const list =
+    Array.isArray(project) && project.length > 0
+      ? project.map((name) => ({ name, icon: iconFor(name) }))
+      : amenities;
   return (
     <div className="w-full flex justify-center items-center md:py-10 md:px-2">
       <div
@@ -47,10 +57,14 @@ export default function Amenities() {
         </div>
         {/* Amenities Grid */}
         <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-y-5 md:gap-y-22 gap-x-4 md:gap-x-8 justify-items-center mb-10 max-w-5xl mx-auto">
-          {amenities.map((item) => (
+          {list.map((item) => (
             <div key={item.name} className="flex flex-col items-center">
-              <div className=" rounded-full size-14 mx-auto ">
-                <img src={item.icon} alt={item.name} className="size-12" />
+              <div className=" rounded-full size-14 mx-auto flex items-center justify-center">
+                {item.icon ? (
+                  <img src={item.icon} alt={item.name} className="size-12" />
+                ) : (
+                  <MdCheckCircleOutline className="size-10 text-[#FDB813]" />
+                )}
               </div>
               <span className="text-white text-xs md:text-xs text-center">
                 {item.name}

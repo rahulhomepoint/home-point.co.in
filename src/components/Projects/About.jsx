@@ -2,7 +2,6 @@ import React from "react";
 import emamiLogo from "../../assets/Developers_image/29.png"; // Replace with actual logo path if different
 
 export default function About({ project }) {
-  console.log("About", project);
   return (
     <section className="section_background min-h-screen flex items-center justify-center py-12 px-4">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:gap-20 items-center md:items-start">
@@ -14,7 +13,7 @@ export default function About({ project }) {
           {/* Replace with actual logo SVG or image */}
           <img
             src={project.left_image}
-            alt="Emami Realty Logo"
+            alt={project.left_title || "About the developer"}
             className="w-82 h-auto mb-4"
           />
         </div>
